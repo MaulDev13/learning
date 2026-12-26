@@ -1,21 +1,53 @@
 /* =========================================================
-   LAYOUT HELPERS
+   APP SHELL & LAYOUT
+   (.container, .page-stack, .hidden come from shared-ui)
 ========================================================= */
-.container {
-    max-width: 100%;
-    margin: 0 auto;
-    padding: var(--space-xl) var(--space-lg);
+.layout {
+    display: flex;
+    align-items: flex-start;
 }
 
 .page-stack {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xl);
-    overflow-y: auto;
     flex: 1;
+    min-width: 0;
+    min-height: 100vh;
+    gap: var(--space-xl);
+    padding: var(--space-xl) var(--space-xl) var(--space-2xl);
 }
 
-.content-center {
-    max-width: 48rem;
+.content-area {
+    width: 100%;
+    max-width: var(--content-max);
     margin: 0 auto;
+}
+
+.loading {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    width: 100%;
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding: var(--space-sm) var(--space-md);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.page-stack > .footer {
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--border);
+}
+
+@media (max-width: 768px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .page-stack {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        min-height: auto;
+    }
 }

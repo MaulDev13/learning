@@ -1,8 +1,5 @@
 import { API_BASE, BASE_PATH } from "./config.js";
 import {
-    initDropdown,
-    initDropdownGlobal,
-    initNavActive,
     initLoading,
     initSidebar
 } from "./ui.js";
@@ -43,10 +40,7 @@ document.body.addEventListener("htmx:responseError", (e) => {
    INIT SYSTEM (SINGLE ENTRY POINT)
    ========================================================= */
 function initApp() {
-    initDropdown();
-    initDropdownGlobal();
     initSidebar();
-    initNavActive();
     initLoading();
 
     initErrorHandler();
@@ -66,12 +60,8 @@ document.addEventListener("DOMContentLoaded", () => {
    ========================================================= */
 document.body.addEventListener("htmx:afterSwap", (e) => {
 
-    // 🔥 IMPORTANT: hanya re-init yang perlu
-    initDropdown();
+    // re-bind sidebar toggles for freshly swapped content
     initSidebar();
-
-    // kalau kamu punya active nav logic
-    initNavActive();
 
     // optional loading rebind
     initLoading();

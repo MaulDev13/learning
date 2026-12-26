@@ -1,17 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme-key="theme">
 <head>
     <meta charset="UTF-8">
     <title>Maul Dev</title>
 
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 
+    <!-- Apply saved theme before paint to avoid a flash of the wrong theme -->
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem("theme");
+                if (t === "dark" || t === "light") {
+                    document.documentElement.setAttribute("data-theme", t);
+                }
+            } catch (e) {}
+        })();
+    </script>
+
     <link rel="icon" href="assets/favicon.ico">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
 
     <meta name="api-base" content="https://simple-go-production.up.railway.app">
+
+    <!-- UI kit (vendored from https://github.com/MaulDev13/shared-ui), then local overrides -->
+    <link rel="stylesheet" href="vendor/shared-ui/shared-ui.min.css">
     <link rel="stylesheet" href="css/style.css">
+    <script src="vendor/shared-ui/shared-ui.js" defer></script>
 
     <!-- KaTeX -->
     <link
@@ -30,12 +46,15 @@
 <body>
     <div class="app">
 
-        <!-- NAVBAR -->
-        <!-- <nav
-            hx-get="/components/navbar.html"
-            hx-trigger="load"
-            hx-swap="innerHTML">
-        </nav> -->
+        <!-- THEME TOGGLE -->
+        <button
+            class="nav-btn theme-toggle theme-toggle--floating"
+            type="button"
+            data-theme-toggle
+            aria-label="Ganti tema terang/gelap"
+            title="Ganti tema">
+            <span data-theme-icon></span>
+        </button>
 
         <main class="layout">
 
@@ -48,32 +67,30 @@
             </aside>
 
             <!-- CONTENT AREA -->
-            <div class="page-stack" style="flex: 1;">
+            <div class="page-stack">
 
-                <div id="loading" class="hidden">
-                    <p class="text-meta">Loading...</p>
+                <div id="loading" class="loading hidden">
+                    <span class="spinner" aria-hidden="true"></span>
+                    <span class="text-meta">Memuat…</span>
                 </div>
 
-                <section id="content"
+                <section id="content" class="content-area prose"
                     hx-get="/pages/home.html"
                     hx-trigger="load"
                     hx-swap="innerHTML">
                 </section>
 
+                <!-- FOOTER -->
+                <footer class="footer">
+                    Maul Dev · HTMX + Vanilla JS
+                </footer>
+
             </div>
 
         </main>
 
-        <!-- FOOTER -->
-        <footer style="text-align:center;">
-            <p class="text-meta">
-                Architecture: HTMX + Vanilla JS<br>
-            </p>
-        </footer>
-
     </div>
 
-    <!-- <base href="/learning/"> -->
     <!-- ONLY ENTRY POINT -->
     <script type="module" src="js/app.js"></script>
 </body>

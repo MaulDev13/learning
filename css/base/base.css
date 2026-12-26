@@ -1,0 +1,65 @@
+/* =========================================================
+   BASE EXTRAS
+   The kit's reset zeroes margin/padding on everything, so
+   lists and a few defaults are restored here.
+   ========================================================= */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+}
+
+ul, ol {
+    padding-left: var(--space-xl);
+    margin-bottom: var(--space-md);
+    line-height: var(--leading-relaxed);
+}
+
+li {
+    margin-bottom: var(--space-xs);
+}
+
+li::marker {
+    color: var(--text-meta);
+}
+
+p {
+    line-height: var(--leading-relaxed);
+}
+
+p:last-child {
+    margin-bottom: 0;
+}
+
+strong {
+    font-weight: var(--font-semibold);
+    color: var(--text-title);
+}
+
+img, svg {
+    display: block;
+    max-width: 100%;
+}
+
+::selection {
+    background: var(--primary-highlight);
+    color: var(--text-title);
+}
+
+/* =========================================================
+   PDF EXPORT HEADERS
+   ========================================================= */
+.pdf-header__title {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-bold);
+    color: var(--text-title);
+    line-height: var(--leading-tight);
+    margin-bottom: var(--space-sm);
+}
+
+.pdf-header__status {
+    margin-bottom: var(--space-md);
+    color: var(--text-meta);
+}

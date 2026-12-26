@@ -1,0 +1,21 @@
+/* =========================================================
+   THEME TOGGLE (floating position only)
+   Look and behavior come from shared-ui (.theme-toggle +
+   [data-theme-toggle] + [data-theme-icon]).
+========================================================= */
+.theme-toggle--floating {
+    position: fixed;
+    top: var(--space-md);
+    right: var(--space-md);
+    z-index: var(--z-sticky);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+}
+
+@media (max-width: 768px) {
+    .theme-toggle--floating {
+        top: var(--space-sm);
+        right: var(--space-sm);
+    }
+}

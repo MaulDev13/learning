@@ -4,6 +4,7 @@
     footer,
     nav,
     .button-group,
+    .theme-toggle,
     #status {
         display: none;
     }

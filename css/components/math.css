@@ -1,74 +1,50 @@
 /* =========================================================
-   🧮 MATH SYSTEM (EMERALD)
+   MATH SYSTEM
+   Neutral surfaces with a quiet accent border so equations
+   stay readable and don't visually shout on the page.
    ========================================================= */
 
 /* Math block */
 .text-math {
     font-family: var(--math-font);
     font-size: var(--text-md);
-    line-height: 1.4;
+    line-height: 1.5;
     color: var(--math-color);
     background: var(--math-bg);
     border: 1px solid var(--math-border);
+    border-left: 3px solid var(--accent-math);
     border-radius: var(--radius-sm);
-    border-left: 3px solid var(--math-border);
-    padding: var(--space-xs) var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
     display: block;
     width: 100%;
     max-width: fit-content;
     overflow-x: auto;
-    box-shadow: var(--shadow-sm);
-    transition: var(--transition);
     margin: var(--space-md) auto;
     text-align: center;
 }
 
-.text-math:hover {
-    border-color: var(--math-highlight-border);
-    border-left-color: var(--math-highlight-border);
-    box-shadow: var(--shadow-md);
-}
-
-/* Math inline */
+/* Math inline — read as part of the sentence, no box */
 .text-math-inline {
     font-family: var(--math-font);
-    font-size: var(--text-sm);
+    font-size: var(--text-md);
     color: var(--math-color);
-    background: var(--math-inline-bg);
-    border: 1px solid var(--math-inline-border);
-    padding: 0.1rem 0.4rem;
-    border-radius: var(--radius-sm);
-    display: inline-block;
+    padding: 0 0.1rem;
     vertical-align: baseline;
 }
 
-/* Math highlight */
+/* Math highlight — a touch stronger for emphasised results */
 .text-math-highlight {
     font-family: var(--math-font);
     font-size: var(--text-md);
     color: var(--math-color);
-    background: var(--math-highlight-bg);
+    background: var(--math-bg);
     border: 1px solid var(--math-border);
-    border-left: 4px solid var(--math-highlight-border);
+    border-left: 4px solid var(--accent-math);
     border-radius: var(--radius-md);
     padding: var(--space-md) var(--space-lg);
     margin: var(--space-lg) 0;
     display: block;
     width: 100%;
-    text-align: center;
-    box-shadow: var(--shadow-md);
     max-width: fit-content;
     text-align: center;
 }
-
-/* Shared transitions */
-/* .text-code,
-.text-math {
-    transition: var(--transition);
-} */
-
-/* 
-.text-code:hover,
-.text-math:hover {
-    transform: translateY(-1px);
-} */

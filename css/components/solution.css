@@ -1,0 +1,12 @@
+/* =========================================================
+   COLLAPSIBLE SOLUTION
+   Revealed by ui-toggle.js. Cards come from shared-ui.
+========================================================= */
+.project-content {
+    margin-top: var(--space-md);
+    padding: var(--space-md) var(--space-lg);
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--primary);
+    border-radius: var(--radius-md);
+}

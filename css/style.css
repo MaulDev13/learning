@@ -1,25 +1,25 @@
 /* =========================================================
-   MAIN CSS - Imports all style modules
+   LOCAL CSS
+   Loaded AFTER vendor/shared-ui (tokens, reset, buttons, cards,
+   tags, tables, footer, spinner, theme toggle all come from there).
+   Only project-specific modules live here.
    ========================================================= */
 
-/* Base & Variables */
-@import 'base/variables.css';
-@import 'base/reset.css';
-@import 'base/typography.css';
+/* Base */
+@import 'base/tokens.css';
+@import 'base/base.css';
 
 /* Layouts */
 @import 'layouts/container.css';
 
 /* Components */
+@import 'components/sidebar.css';
 @import 'components/code.css';
 @import 'components/math.css';
-@import 'components/card.css';
-@import 'components/button.css';
-@import 'components/navbar.css';
-@import 'components/tags.css';
-@import 'components/sidebar.css';
-@import 'components/table.css';
 @import 'components/question.css';
+@import 'components/solution.css';
+@import 'components/button.css';
+@import 'components/theme-toggle.css';
 
 /* Utilities */
 @import 'utils/utilities.css';

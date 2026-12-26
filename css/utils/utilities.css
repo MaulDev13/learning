@@ -1,12 +1,6 @@
 /* =========================================================
-   UTILS
-========================================================= */
-.hidden {
-    display: none;
-}
-
-/* =========================================================
    KATEX
+   (.hidden comes from shared-ui)
 ========================================================= */
 .katex-display {
     display: inline-flex !important;
@@ -14,40 +8,27 @@
     max-width: 100%;
     overflow-x: auto;
     overflow-y: hidden;
-    padding: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
     margin: var(--space-sm) 0;
     background: var(--math-bg);
     border: 1px solid var(--math-border);
+    border-left: 3px solid var(--accent-math);
     border-radius: var(--radius-sm);
-    box-shadow: var(--shadow-sm);
-    transition: var(--transition);
     text-align: left;
 }
 
 .katex-display > .katex {
     display: inline-block !important;
     text-align: left !important;
-    font-size: var(--text-sm);
+    font-size: var(--text-md);
 }
 
 .katex {
     color: var(--math-color);
-    font-size: var(--text-sm);
+    font-size: var(--text-md);
 }
 
-.katex-display:hover {
-    border-color: var(--math-highlight-border);
-    background: var(--math-highlight-bg);
-    box-shadow: var(--shadow-md);
-    transform: translateY(-1px);
-}
-
+/* Inline KaTeX inside paragraphs should read as text, not a chip */
 p .katex {
-    padding: 0.08rem 0.2rem;
-    border-radius: var(--radius-sm);
-    transition: var(--transition);
-}
-
-p .katex:hover {
-    background: var(--math-inline-bg);
+    font-size: 1em;
 }
