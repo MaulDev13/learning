@@ -10,6 +10,8 @@ import {
 
 import { renderMath } from "./katex.js";
 
+import { initPalette } from "./palette.js";
+
 /* =========================================================
    HTMX ROUTING
    ========================================================= */
@@ -40,6 +42,7 @@ document.body.addEventListener("htmx:responseError", (e) => {
    INIT SYSTEM (SINGLE ENTRY POINT)
    ========================================================= */
 function initApp() {
+    initPalette();
     initSidebar();
     initLoading();
 
