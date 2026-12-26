@@ -70,6 +70,7 @@
 
 .text-math-inline {
     font-family: var(--math-font);
+    font-size: 1em;
     padding: 0 0.1rem;
 }
 
@@ -98,12 +99,11 @@
     text-align: left !important;
 }
 
+/* KaTeX's own stylesheet sets .katex to 1.21em and loads after ours, so the
+   extra class here is needed to win. 1em = same size as the surrounding text. */
+.content-area .katex,
 .katex {
     color: var(--text-title);
-    font-size: var(--text-md);
-}
-
-p .katex {
     font-size: 1em;
 }
 
