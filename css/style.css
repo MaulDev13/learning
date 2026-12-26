@@ -9,18 +9,12 @@
 @import 'base/tokens.css';
 @import 'base/base.css';
 
-/* Layouts */
+/* Layout */
 @import 'layouts/container.css';
 
 /* Components */
-@import 'components/sidebar.css';
-@import 'components/code.css';
-@import 'components/math.css';
-@import 'components/question.css';
-@import 'components/solution.css';
-@import 'components/button.css';
-@import 'components/settings.css';
+@import 'components/sidebar.css';   /* navigation + Pengaturan panel */
+@import 'components/blocks.css';    /* code, math, questions, solutions, KaTeX */
 
 /* Utilities */
-@import 'utils/utilities.css';
 @import 'utils/print.css';

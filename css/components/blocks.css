@@ -1,0 +1,147 @@
+/* =========================================================
+   CONTENT BLOCKS
+   Code, math, equations, solutions, questions, KaTeX and the
+   solution-reveal buttons. One shared look; the accent stripe
+   follows the active color palette. Everything is left-aligned.
+   ========================================================= */
+
+/* ---------- shared box ---------- */
+.text-code,
+.text-code-highlight,
+.text-math,
+.text-math-highlight,
+.math-system,
+.katex-display,
+.project-content {
+    color: var(--text-title);
+    background: var(--block-bg);
+    border: 1px solid var(--block-border);
+    border-left: 3px solid var(--primary);
+    border-radius: var(--radius-sm);
+    padding: var(--space-sm) var(--space-md);
+    text-align: left;
+}
+
+/* ---------- code ---------- */
+.text-code,
+.text-code-highlight {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: var(--space-md) 0;
+    overflow-x: auto;
+    font-family: var(--code-font);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+}
+
+.text-code {
+    white-space: pre;
+}
+
+.text-code-inline {
+    font-family: var(--code-font);
+    font-size: 0.85em;
+    padding: 0.05rem 0.35rem;
+    background: var(--block-bg);
+    border: 1px solid var(--block-border);
+    border-radius: var(--radius-sm);
+}
+
+/* ---------- math ---------- */
+.text-math,
+.text-math-highlight {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: var(--space-md) 0;
+    overflow-x: auto;
+    font-family: var(--math-font);
+    font-size: var(--text-md);
+    line-height: 1.5;
+}
+
+/* emphasised results: a bit more room and a thicker stripe */
+.text-math-highlight,
+.text-code-highlight {
+    border-left-width: 4px;
+    padding: var(--space-md) var(--space-lg);
+}
+
+.text-math-inline {
+    font-family: var(--math-font);
+    padding: 0 0.1rem;
+}
+
+/* equation / system text inside questions */
+.math-system {
+    font-family: var(--math-font);
+    font-size: var(--text-md);
+    line-height: var(--leading-normal);
+    padding: var(--space-md) var(--space-lg);
+    white-space: pre-wrap;
+    overflow-x: auto;
+}
+
+/* ---------- KaTeX ---------- */
+.katex-display {
+    display: block !important;
+    width: fit-content !important;
+    max-width: 100%;
+    margin: var(--space-sm) 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.katex-display > .katex {
+    display: inline-block !important;
+    text-align: left !important;
+}
+
+.katex {
+    color: var(--text-title);
+    font-size: var(--text-md);
+}
+
+p .katex {
+    font-size: 1em;
+}
+
+/* an equation already inside a math/solution box needs no box of its own */
+.text-math .katex-display,
+.text-math-highlight .katex-display,
+.math-system .katex-display,
+.project-content .katex-display {
+    background: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+}
+
+/* ---------- questions ---------- */
+.question {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    margin-top: var(--space-sm);
+}
+
+/* ---------- collapsible solution ---------- */
+.project-content {
+    margin-top: var(--space-md);
+    padding: var(--space-md) var(--space-lg);
+    border-radius: var(--radius-md);
+}
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+    margin: var(--space-md) 0;
+}
+
+/* chevron on solution buttons (text is swapped by ui-toggle.js) */
+.arrow {
+    margin-left: auto;
+}

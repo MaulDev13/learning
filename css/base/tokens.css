@@ -1,14 +1,13 @@
 /* =========================================================
    LOCAL TOKENS
    Only values the shared-ui kit does not define. Colors derive
-   from kit tokens so themes (light/dark) and palettes carry over.
+   from kit tokens, so light/dark and the color palette carry over.
    ========================================================= */
 :root {
     /* aliases onto kit tokens */
     --border-strong: var(--border-hover);
     --primary-soft-hover: var(--primary-highlight);
     --transition: all var(--transition-fast);
-    --radius-code: var(--radius-sm);
     --z-sticky: 200;
 
     /* layout */
@@ -19,33 +18,8 @@
     --code-font: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
     --math-font: "Times New Roman", "STIXGeneral", "Cambria Math", "Latin Modern Math", serif;
 
-    /* quiet accents: a thin left stripe that tells code and math apart */
-    --accent-code: light-dark(#6366f1, #818cf8);
-    --accent-math: light-dark(#0d9488, #2dd4bf);
-
-    /* code: neutral surface */
-    --code-color: var(--text-title);
-    --code-bg: light-dark(#f6f7f9, #182130);
-    --code-border: light-dark(#e4e7ec, #2a3649);
-    --code-inline-bg: light-dark(#f1f3f6, #1c2636);
-    --code-inline-border: light-dark(#e0e3e9, #2a3649);
-
-    /* math: neutral surface */
-    --math-color: var(--text-title);
-    --math-bg: light-dark(#f7f8f9, #182130);
-    --math-border: light-dark(#e4e7ec, #2a3649);
-}
-
-/* Browsers without light-dark(): keep the light values readable */
-@supports not (color: light-dark(#000, #000)) {
-    :root {
-        --accent-code: #6366f1;
-        --accent-math: #0d9488;
-        --code-bg: #f6f7f9;
-        --code-border: #e4e7ec;
-        --code-inline-bg: #f1f3f6;
-        --code-inline-border: #e0e3e9;
-        --math-bg: #f7f8f9;
-        --math-border: #e4e7ec;
-    }
+    /* content blocks (code, math, questions, solutions):
+       a faint tint of the active palette, so text stays easy to read */
+    --block-bg: color-mix(in srgb, var(--primary) 5%, var(--surface-soft));
+    --block-border: color-mix(in srgb, var(--primary) 20%, var(--border));
 }
