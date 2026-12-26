@@ -19,7 +19,7 @@
 @import 'components/question.css';
 @import 'components/solution.css';
 @import 'components/button.css';
-@import 'components/theme-toggle.css';
+@import 'components/settings.css';
 
 /* Utilities */
 @import 'utils/utilities.css';

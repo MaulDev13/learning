@@ -1,0 +1,68 @@
+/* =========================================================
+   SETTINGS PANEL (sidebar "Pengaturan")
+   Mode toggle and palette dropdown. Behavior comes from
+   shared-ui ([data-theme-toggle]) and js/palette.js.
+========================================================= */
+.settings-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: var(--space-xs) var(--space-sm) var(--space-sm);
+}
+
+.settings-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    width: 100%;
+    font-size: var(--text-sm);
+    color: var(--text-body);
+}
+
+.settings-row__label {
+    color: var(--text-meta);
+    flex-shrink: 0;
+}
+
+.settings-row--button {
+    padding: var(--space-xs) var(--space-sm);
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.settings-row--button:hover {
+    background: var(--surface-hover);
+    border-color: var(--border-hover);
+}
+
+.settings-row__value {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    color: var(--text-title);
+}
+
+/* Mode name follows the state set by shared-ui (aria-pressed = dark) */
+.settings-mode::after {
+    content: "Terang";
+}
+
+[data-theme-toggle][aria-pressed="true"] .settings-mode::after {
+    content: "Gelap";
+}
+
+.settings-select {
+    width: 8rem;
+    padding: var(--space-xs) var(--space-sm);
+    font-size: var(--text-sm);
+}
+
+@media print {
+    .settings-panel {
+        display: none;
+    }
+}

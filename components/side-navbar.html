@@ -4,6 +4,40 @@
      <h3 class="sidebar-title sidebar-item" hx-get="/pages/home.html" hx-target="#content" style="text-align: center;">Beranda</h3>
 </div>
 
+<!-- PENGATURAN: mode terang/gelap + palet warna -->
+<div class="sidebar-section">
+    <div class="sidebar-group">
+
+        <h3 class="sidebar-group-title">Pengaturan</h3>
+
+        <div class="sidebar-sub">
+            <div class="settings-panel">
+
+                <button type="button" class="settings-row settings-row--button"
+                        data-theme-toggle aria-pressed="false"
+                        aria-label="Ganti mode terang/gelap">
+                    <span class="settings-row__label">Mode</span>
+                    <span class="settings-row__value">
+                        <span data-theme-icon aria-hidden="true"></span>
+                        <span class="settings-mode"></span>
+                    </span>
+                </button>
+
+                <label class="settings-row">
+                    <span class="settings-row__label">Warna</span>
+                    <select class="select settings-select" data-palette-select aria-label="Palet warna">
+                        <option value="teal">Teal</option>
+                        <option value="ocean">Ocean</option>
+                        <option value="rose">Rose</option>
+                    </select>
+                </label>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
     <!-- Container untuk load sidebar dinamis -->
     <div id="nav-content-1"
          hx-get="/components/nav/nav-metode-numerik.html"
