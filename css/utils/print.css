@@ -1,23 +1,22 @@
+/* =========================================================
+   PRINT (project-specific)
+   shared-ui's print.css already forces a white page with the light
+   palette and hides the footer, shadows and its own controls.
+   This only covers what is local to this site.
+   ========================================================= */
 @media print {
-
     .sidebar,
-    footer,
-    nav,
     .button-group,
     #status {
         display: none;
     }
 
-    body {
-        background: white;
-    }
-
     .pdf-section {
-        page-break-inside: avoid;
+        break-inside: avoid;
     }
 
     .pdf-divider {
-        page-break-after: always;
+        break-after: page;
         border: none;
     }
 }
