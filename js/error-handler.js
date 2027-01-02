@@ -38,7 +38,7 @@ function showErrorPage(url) {
 /* =========================================================
    MAIN ERROR HANDLER (HTMX)
    ========================================================= */
-export function handleHTMXError(event) {
+function handleHTMXError(event) {
     const xhr = event.detail.xhr;
     const status = xhr?.status;
 

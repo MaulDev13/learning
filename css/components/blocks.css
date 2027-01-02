@@ -7,7 +7,6 @@
 
 /* ---------- shared box ---------- */
 .text-code,
-.text-code-highlight,
 .text-math,
 .text-math-highlight,
 .math-system,
@@ -23,8 +22,7 @@
 }
 
 /* ---------- code ---------- */
-.text-code,
-.text-code-highlight {
+.text-code {
     display: block;
     width: fit-content;
     max-width: 100%;
@@ -33,9 +31,6 @@
     font-family: var(--code-font);
     font-size: var(--text-sm);
     line-height: 1.6;
-}
-
-.text-code {
     white-space: pre;
 }
 
@@ -62,8 +57,7 @@
 }
 
 /* emphasised results: a bit more room and a thicker stripe */
-.text-math-highlight,
-.text-code-highlight {
+.text-math-highlight {
     border-left-width: 4px;
     padding: var(--space-md) var(--space-lg);
 }

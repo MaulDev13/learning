@@ -32,13 +32,6 @@ document.body.addEventListener("htmx:configRequest", (event) => {
 });
 
 /* =========================================================
-   DEBUGGING
-   ========================================================= */
-document.body.addEventListener("htmx:responseError", (e) => {
-    console.error("HTMX ERROR:", e.detail.path);
-});
-
-/* =========================================================
    INIT SYSTEM (SINGLE ENTRY POINT)
    ========================================================= */
 function initApp() {
@@ -65,9 +58,6 @@ document.body.addEventListener("htmx:afterSwap", (e) => {
 
     // re-bind sidebar toggles for freshly swapped content
     initSidebar();
-
-    // optional loading rebind
-    initLoading();
 
     renderMath(e.target);
 

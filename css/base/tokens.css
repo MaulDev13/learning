@@ -6,9 +6,7 @@
 :root {
     /* aliases onto kit tokens */
     --border-strong: var(--border-hover);
-    --primary-soft-hover: var(--primary-highlight);
     --transition: all var(--transition-fast);
-    --z-sticky: 200;
 
     /* layout */
     --sidebar-width: 272px;

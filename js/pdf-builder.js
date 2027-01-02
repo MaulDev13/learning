@@ -1,4 +1,4 @@
-import { BASE_PATH, withBase } from "./config.js";
+import { withBase } from "./config.js";
 
 export async function buildBook({
     navPath,
@@ -7,9 +7,6 @@ export async function buildBook({
 }) {
     navPath = withBase(navPath);
     rootFilter = withBase(rootFilter);
-
-    // console.log("navPath:", navPath);
-    // console.log("rootFilter:", rootFilter);
 
     const navHtml = await fetch(navPath).then(r => r.text());
 
@@ -31,7 +28,6 @@ export async function buildBook({
 
     for (const link of links) {
         const path = withBase(link.getAttribute("hx-get"));
-        // console.log("path:", path);
 
         if (!path.startsWith(rootFilter))
             continue;
